@@ -15,7 +15,8 @@ defmodule Problem0.MixProject do
   def application do
     [
       extra_applications: [:logger],
-      mod: {Problem0.Application, []}
+      mod: {Problem0.Application, []},
+      env: [listen_port: 4040]
     ]
   end
 
