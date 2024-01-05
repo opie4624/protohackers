@@ -8,6 +8,7 @@ defmodule Problem0.Application do
   @impl true
   def start(_type, _args) do
     children = [
+      {Task.Supervisor, name: Problem0.TaskSupervisor},
       {Task, fn -> Problem0.accept(listen_port()) end}
     ]
 
