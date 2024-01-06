@@ -18,6 +18,5 @@ defmodule Problem0.Application do
     Supervisor.start_link(children, opts)
   end
 
-  defp listen_port, do:
-    Application.fetch_env!(:problem0, :listen_port)
+  defp listen_port, do: Application.fetch_env!(:problem0, :listen_port)
 end
