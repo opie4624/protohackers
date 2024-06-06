@@ -2,9 +2,207 @@ defmodule Problem0 do
   require Logger
 
   def accept(port) do
-    {:ok, socket} =
-      :gen_tcp.listen(port, [:binary, packet: :line, active: false, reuseaddr: true])
+defmodule DemoWeb.PageLive do
+  use DemoWeb, :live_view
 
+  def mount(_params, _session, socket) do
+    {:ok,
+     socket
+     |> assign(number: 0)
+     |> assign(form: to_form(%{}))}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <%= @number %> <br />
+    <.button phx-click="sub">--</.button>
+    <.button phx-click="add">++</.button>
+
+    <.simple_form for={@form} phx-submit="adding_more">
+      <.input field={@form[:add_amount]} value="5"/>
+      <.button>Add more</.button>
+    </.simple_form>
+    """
+  end
+
+  def handle_event("add", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number + 1)}
+  end
+
+  def handle_event("sub", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number - 1)}
+  end
+
+  def handle_event("adding_more", %{"add_amount" => added_amount}, socket) do
+    {:noreply, socket
+     |> assign(number: socket.assigns.number + String.to_integer(added_amount))}
+  end
+end
+defmodule DemoWeb.PageLive do
+  use DemoWeb, :live_view
+
+  def mount(_params, _session, socket) do
+    {:ok,
+     socket
+     |> assign(number: 0)
+     |> assign(form: to_form(%{}))}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <%= @number %> <br />
+    <.button phx-click="sub">--</.button>
+    <.button phx-click="add">++</.button>
+
+    <.simple_form for={@form} phx-submit="adding_more">
+    <.input field={@form[:add_amount]} value="5"/>
+    <.button>Add more</.button>
+    </.simple_form>
+    """
+  end
+
+  def handle_event("add", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number + 1)}
+  end
+
+  def handle_event("sub", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number - 1)}
+  end
+
+  def handle_event("adding_more", %{"add_amount" => added_amount}, socket) do
+    {:noreply, socket
+    |> assign(number: socket.assigns.number + String.to_integer(added_amount))}
+  end
+end
+defmodule DemoWeb.PageLive do
+  use DemoWeb, :live_view
+
+  def mount(_params, _session, socket) do
+    {:ok,
+     socket
+     |> assign(number: 0)
+     |> assign(form: to_form(%{}))}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <%= @number %> <br />
+    <.button phx-click="sub">--</.button>
+    <.button phx-click="add">++</.button>
+
+    <.simple_form for={@form} phx-submit="adding_more">
+    <.input field={@form[:add_amount]} value="5"/>
+    <.button>Add more</.button>
+    </.simple_form>
+    """
+  end
+
+  def handle_event("add", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number + 1)}
+  end
+
+  def handle_event("sub", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number - 1)}
+  end
+
+  def handle_event("adding_more", %{"add_amount" => added_amount}, socket) do
+    {:noreply, socket
+    |> assign(number: socket.assigns.number + String.to_integer(added_amount))}
+  end
+end
+defmodule DemoWeb.PageLive do
+  use DemoWeb, :live_view
+
+  def mount(_params, _session, socket) do
+    {:ok,
+     socket
+     |> assign(number: 0)
+     |> assign(form: to_form(%{}))}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <%= @number %> <br />
+    <.button phx-click="sub">--</.button>
+    <.button phx-click="add">++</.button>
+
+    <.simple_form for={@form} phx-submit="adding_more">
+    <.input field={@form[:add_amount]} value="5"/>
+    <.button>Add more</.button>
+    </.simple_form>
+    """
+  end
+
+  def handle_event("add", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number + 1)}
+  end
+
+  def handle_event("sub", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number - 1)}
+  end
+
+  def handle_event("adding_more", %{"add_amount" => added_amount}, socket) do
+    {:noreply, socket
+    |> assign(number: socket.assigns.number + String.to_integer(added_amount))}
+  end
+end
+defmodule DemoWeb.PageLive do
+  use DemoWeb, :live_view
+
+  def mount(_params, _session, socket) do
+    {:ok,
+     socket
+     |> assign(number: 0)
+     |> assign(form: to_form(%{}))}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <%= @number %> <br />
+    <.button phx-click="sub">--</.button>
+    <.button phx-click="add">++</.button>
+
+    <.simple_form for={@form} phx-submit="adding_more">
+    <.input field={@form[:add_amount]} value="5"/>
+    <.button>Add more</.button>
+    </.simple_form>
+    """
+  end
+
+  def handle_event("add", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number + 1)}
+  end
+
+  def handle_event("sub", _params, socket) do
+    {:noreply,
+     socket
+     |> assign(number: socket.assigns.number - 1)}
+  end
+
+  def handle_event("adding_more", %{"add_amount" => added_amount}, socket) do
+    {:noreply, socket
+    |> assign(number: socket.assigns.number + String.to_integer(added_amount))}
+  end
+end
+    {:ok, socket} = :gen_tcp.listen(port, [:binary, packet: :raw, active: false, reuseaddr: true])
     Logger.info("Accepting connecctions on port #{port}")
     loop_acceptor(socket)
   end
