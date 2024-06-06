@@ -2,7 +2,7 @@ defmodule Problem0 do
   require Logger
 
   def accept(port) do
-    {:ok, socket} = :gen_tcp.listen(port, [:binary, packet: :line, active: false, reuseaddr: true])
+    {:ok, socket} = :gen_tcp.listen(port, [:binary, packet: :raw, active: false, reuseaddr: true])
     Logger.info("Accepting connecctions on port #{port}")
     loop_acceptor(socket)
   end
