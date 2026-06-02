@@ -17,7 +17,6 @@ defmodule Problem1.Application do
     opts = [strategy: :one_for_one, name: Problem1.Supervisor]
     Supervisor.start_link(children, opts)
   end
-  
-  defp listen_port, do:
-    Application.fetch_env!(:problem1, :listen_port)
+
+  defp listen_port, do: Application.fetch_env!(:problem1, :listen_port)
 end
