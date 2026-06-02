@@ -34,7 +34,7 @@ defmodule Problem1 do
     end
   end
 
-  defp parse_request(%{"method" => method, "number" => number}) when is_integer(number),
+  defp parse_request(%{"method" => "isPrime", "number" => number}) when is_integer(number),
     do: generate_prime_response(number)
 
   defp parse_request(%{"method" => method}), do: generate_prime_response(method)
