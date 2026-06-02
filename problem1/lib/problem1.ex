@@ -21,10 +21,10 @@ defmodule Problem1 do
   defp serve(socket) do
     case :gen_tcp.recv(socket, 0) do
       {:ok, data} ->
-        with {:ok, decode} = Jason.decode(data) do
+        with {:ok, decode} <- Jason.decode(data) do
           parse_request(decode)
         else
-          _ -> :gen_tcp.send(socket, Jason.encode!(%{"error" => true}) <> "\n")
+          :gen_tcp.send(socket, Jason.encode!(%{"error" => true}) <> "\n")
         end
 
         serve(socket)
