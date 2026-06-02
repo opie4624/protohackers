@@ -24,7 +24,7 @@ defmodule Problem1 do
         with {:ok, decode} <- Jason.decode(data) do
           parse_request(decode)
         else
-          :gen_tcp.send(socket, Jason.encode!(%{"error" => true}) <> "\n")
+          _ -> :gen_tcp.send(socket, Jason.encode!(%{"error" => true}) <> "\n")
         end
 
         serve(socket)
