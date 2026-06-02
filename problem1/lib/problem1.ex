@@ -21,16 +21,8 @@ defmodule Problem1 do
   defp serve(socket) do
     case :gen_tcp.recv(socket, 0) do
       {:ok, data} ->
-        with {:ok, %{"method" => method, "number" => number}} = Jason.decode(data) do
-          case method do
-            "isPrime" ->
-              response = generate_prime_response(number)
-              :gen_tcp.send(socket, response <> "\n")
-
-            _ ->
-              Logger.error("Sending error response to data: ", data)
-              :gen_tcp.send(socket, Jason.encode!(%{"method" => method, "error" => true}) <> "\n")
-          end
+        with {:ok, decode} = Jason.decode(data) do
+          parse_request(decode)
         else
           _ -> :gen_tcp.send(socket, Jason.encode!(%{"error" => true}) <> "\n")
         end
@@ -42,11 +34,17 @@ defmodule Problem1 do
     end
   end
 
+  defp parse_request(%{"method" => method, "number" => number}) when is_integer(number),
+    do: generate_prime_response(number)
+
+  defp parse_request(%{"method" => method}), do: generate_prime_response(method)
+
   defp generate_prime_response(number) when is_integer(number) do
     Jason.encode!(%{"method" => "isPrime", "prime" => is_prime?(number)})
   end
 
-  defp generate_prime_response(_), do: Jason.encode!(%{"method" => "isPrime", "error" => true})
+  defp generate_prime_response(_),
+    do: Jason.encode!(%{"method" => "isPrime", "error" => true}) <> "\n"
 
   defp is_prime?(n) when n in [2, 3], do: true
 
