@@ -23,6 +23,7 @@ defmodule Problem1.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:thousand_island, "~> 1.0"},
       {:jason, "~> 1.4"}
     ]
   end
