@@ -1,6 +1,6 @@
-defmodule Problem1 do
+defmodule Protohackers do
   @moduledoc """
-  Documentation for `Problem1`.
+  Documentation for `Protohackers`.
   """
 
   @doc """
@@ -8,7 +8,7 @@ defmodule Problem1 do
 
   ## Examples
 
-      iex> Problem1.hello()
+      iex> Protohackers.hello()
       :world
 
   """

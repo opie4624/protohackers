@@ -1,11 +1,11 @@
-defmodule Problem0.MixProject do
+defmodule Protohackers.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :problem0,
+      app: :protohackers,
       version: "0.1.0",
-      elixir: "~> 1.16",
+      elixir: "~> 1.19",
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
@@ -15,8 +15,7 @@ defmodule Problem0.MixProject do
   def application do
     [
       extra_applications: [:logger],
-      mod: {Problem0.Application, []},
-      env: [listen_port: 4040]
+      mod: {Protohackers.Application, []}
     ]
   end
 
