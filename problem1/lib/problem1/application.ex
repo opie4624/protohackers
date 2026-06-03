@@ -8,8 +8,8 @@ defmodule Problem1.Application do
   @impl true
   def start(_type, _args) do
     children = [
-      {Task.Supervisor, name: Problem1.TaskSupervisor},
-      {Task, fn -> Problem1.accept(listen_port()) end}
+      # Starts a worker by calling: Problem1.Worker.start_link(arg)
+      # {Problem1.Worker, arg}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
@@ -17,6 +17,4 @@ defmodule Problem1.Application do
     opts = [strategy: :one_for_one, name: Problem1.Supervisor]
     Supervisor.start_link(children, opts)
   end
-
-  defp listen_port, do: Application.fetch_env!(:problem1, :listen_port)
 end
