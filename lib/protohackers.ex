@@ -3,16 +3,8 @@ defmodule Protohackers do
   Documentation for `Protohackers`.
   """
 
-  @doc """
-  Hello world.
+  def listen_port(), do: base_port()
+  def listen_port(x), do: base_port() + x
 
-  ## Examples
-
-      iex> Protohackers.hello()
-      :world
-
-  """
-  def hello do
-    :world
-  end
+  defp base_port(), do: Application.fetch_env!(:protohackers, :base_port)
 end
