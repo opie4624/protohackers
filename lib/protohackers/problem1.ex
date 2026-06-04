@@ -6,7 +6,7 @@ defmodule Protohackers.Problem1 do
   @impl ThousandIsland.Handler
   def handle_data(data, socket, state) do
     {:ok, peer} = ThousandIsland.Socket.peername(socket)
-    Logger.debug(log_helper(peer, data))
+    Logger.debug(log_helper(peer, "Got request: #{data}"))
 
     with {:ok, parsed_json} <- Jason.decode(data),
          %{"method" => method, "number" => number} <- parsed_json,
@@ -14,6 +14,7 @@ defmodule Protohackers.Problem1 do
          true <- is_integer(number) do
       response = %{"method" => method, "prime" => is_prime?(number)}
       json_response = Jason.encode!(response)
+      Logger.debug(log_helper(peer, "Sending response: #{json_response}"))
       ThousandIsland.Socket.send(socket, json_response)
       {:continue, state}
     else
