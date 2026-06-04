@@ -22,5 +22,18 @@ defmodule Protohackers.Problem1 do
     end
   end
 
+  def is_prime?(n) when n in [2, 3], do: true
+
+  def is_prime?(n) when n > 1 do
+    floored_sqrt =
+      :math.sqrt(n)
+      |> Float.floor()
+      |> round
+
+    !Enum.any?(2..floored_sqrt, &(rem(n, &1) == 0))
+  end
+
+  def is_prime?(_), do: false
+
   defp log_helper({remote_address, port}, message), do: "#{remote_address}:#{port} #{message}"
 end
