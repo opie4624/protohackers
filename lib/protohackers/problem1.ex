@@ -5,7 +5,8 @@ defmodule Protohackers.Problem1 do
 
   @impl ThousandIsland.Handler
   def handle_data(data, socket, state) do
-    Logger.debug(data)
+    {:ok, peer} = ThousandIsland.peername(socket)
+    Logger.debug(log_helper(peer, data))
 
     with {:ok, parsed_json} <- Jason.decode(data),
          %{"method" => method, "number" => number} <- parsed_json,
@@ -15,9 +16,11 @@ defmodule Protohackers.Problem1 do
       {:continue, state}
     else
       err ->
-        Logger.error(err)
+        Logger.error(log_helper(peer, err))
         ThousandIsland.Socket.send(socket, "ERROR")
         {:close, state}
     end
   end
+
+  defp log_helper({remote_address, port}, message), do: "#{remote_address}:#{port} #{message}"
 end
