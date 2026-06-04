@@ -8,7 +8,11 @@ defmodule Protohackers.Application do
   @impl true
   def start(_type, _args) do
     children = [
-      {ThousandIsland, port: Protohackers.listen_port(0), handler_module: Protohackers.Problem0}
+      {ThousandIsland, port: Protohackers.listen_port(0), handler_module: Protohackers.Problem0},
+      {ThousandIsland,
+       port: Protohackers.listen_port(1),
+       handler_module: Protohackers.Problem1,
+       transport_options: [packet: :line]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
