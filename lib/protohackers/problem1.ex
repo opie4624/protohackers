@@ -12,7 +12,9 @@ defmodule Protohackers.Problem1 do
          %{"method" => method, "number" => number} <- parsed_json,
          "isPrime" <- method,
          true <- is_integer(number) do
-      ThousandIsland.Socket.send(socket, data)
+      response = %{"method" => method, "prime" => is_prime?(number)}
+      json_response = Jason.encode!(response)
+      ThousandIsland.Socket.send(socket, json_response)
       {:continue, state}
     else
       err ->
