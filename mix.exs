@@ -23,6 +23,7 @@ defmodule Protohackers.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:jason, "~> 1.4.5"},
       {:thousand_island, "~> 1.5"}
     ]
   end
