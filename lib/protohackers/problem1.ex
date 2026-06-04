@@ -11,7 +11,7 @@ defmodule Protohackers.Problem1 do
     with {:ok, parsed_json} <- Jason.decode(data),
          %{"method" => method, "number" => number} <- parsed_json,
          "isPrime" <- method,
-         true <- is_integer(number) do
+         true <- is_number(number) do
       response = %{"method" => method, "prime" => is_prime?(number)}
       json_response = Jason.encode!(response) <> "\n"
       Logger.debug(log_helper(peer, "Sending response: #{json_response}"))
