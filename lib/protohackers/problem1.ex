@@ -29,7 +29,7 @@ defmodule Protohackers.Problem1 do
 
   def is_prime?(n) when n in [2, 3], do: true
 
-  def is_prime?(n) when n > 1 do
+  def is_prime?(n) when n > 1 and is_integer(n) do
     floored_sqrt =
       :math.sqrt(n)
       |> Float.floor()
