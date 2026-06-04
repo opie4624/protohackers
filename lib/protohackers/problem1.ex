@@ -37,5 +37,7 @@ defmodule Protohackers.Problem1 do
 
   def is_prime?(_), do: false
 
-  defp log_helper({remote_address, port}, message), do: "#{remote_address}:#{port} #{message}"
+  defp log_helper({remote_address_octets, port}, message) do
+    remote_address = :inet_parse.ntoa(remote_address_octets) |> to_string()
+    "#{remote_address}:#{port} #{message}"
 end
