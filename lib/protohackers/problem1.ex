@@ -5,6 +5,8 @@ defmodule Protohackers.Problem1 do
 
   @impl ThousandIsland.Handler
   def handle_data(data, socket, state) do
+    Logger.debug(data)
+
     with {:ok, parsed_json} <- Jason.decode(data),
          %{"method" => method, "number" => number} <- parsed_json,
          "isPrime" <- method,
