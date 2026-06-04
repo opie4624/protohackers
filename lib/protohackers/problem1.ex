@@ -7,7 +7,8 @@ defmodule Protohackers.Problem1 do
   def handle_data(data, socket, state) do
     {:ok, peer} = ThousandIsland.Socket.peername(socket)
     Logger.debug(log_helper(peer, "Got request: #{data}"))
-    IO.puts(:stderr, data)
+
+    Logger.debug(log_helper(peer, inspect(state)))
 
     with {:ok, parsed_json} <- Jason.decode(data),
          %{"method" => method, "number" => number} <- parsed_json,
