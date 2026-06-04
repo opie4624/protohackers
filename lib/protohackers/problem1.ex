@@ -13,14 +13,14 @@ defmodule Protohackers.Problem1 do
          "isPrime" <- method,
          true <- is_integer(number) do
       response = %{"method" => method, "prime" => is_prime?(number)}
-      json_response = Jason.encode!(response)
+      json_response = Jason.encode!(response) <> "\n"
       Logger.debug(log_helper(peer, "Sending response: #{json_response}"))
       ThousandIsland.Socket.send(socket, json_response)
       {:continue, state}
     else
       err ->
         Logger.error(log_helper(peer, err))
-        ThousandIsland.Socket.send(socket, "ERROR")
+        ThousandIsland.Socket.send(socket, "ERROR" <> "\n")
         {:close, state}
     end
   end
