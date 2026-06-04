@@ -1,6 +1,8 @@
 defmodule Protohackers.Problem1 do
   use ThousandIsland.Handler
 
+  require Logger
+
   @impl ThousandIsland.Handler
   def handle_data(data, socket, state) do
     with {:ok, parsed_json} <- Jason.decode(data),
@@ -10,7 +12,8 @@ defmodule Protohackers.Problem1 do
       ThousandIsland.Socket.send(socket, data)
       {:continue, state}
     else
-      _err ->
+      err ->
+        Logger.error(err)
         ThousandIsland.Socket.send(socket, "ERROR")
         {:close, state}
     end
