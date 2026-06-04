@@ -12,7 +12,7 @@ defmodule Protohackers.Application do
       {ThousandIsland,
        port: Protohackers.listen_port(1),
        handler_module: Protohackers.Problem1,
-       transport_options: [packet: :line]}
+       transport_options: [packet: :line, packet_size: 1024 * 100]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
